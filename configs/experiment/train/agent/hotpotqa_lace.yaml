@@ -1,0 +1,26 @@
+# @package _global_
+defaults:
+  - /model@_global_: lattice_1.7b
+task: grpo
+model:
+  model_path: Qwen/Qwen3-1.7B
+  num_blocks: 4
+dataset:
+  dataset_type: ${oc.env:HOTPOTQA_DIR}/lace_train10000
+train:
+  environment: hotpotqa
+  hotpotqa_index_dir: ${oc.env:HOTPOTQA_DIR}/bm25s_title_text_stem
+  response_schema: qwen3
+  rewards:
+    hotpotqa_answer:
+    - {reduction: first_best, weight: 1.0}
+    - {reduction: mean, weight: 2.0}
+  trainer:
+    max_steps: 150
+    learning_rate: 5.0e-7
+    save_steps: 25
+    max_completion_length: 4096
+    max_tool_calling_iterations: 4
+    generation_kwargs: {max_new_tokens: 1024}
+env:
+  tag: hotpotqa_lace/${timestamp:}

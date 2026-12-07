@@ -1,0 +1,16 @@
+# @package _global_
+defaults:
+- /eval: webshop
+- /model@evaluation.config: lattice_1.7b
+- /dataset/webshop@dataset: test500
+
+dataset:
+  batch_size: 4
+
+evaluation:
+  config:
+    model_path: ???
+
+env:
+  experiment: webshop
+  variant: lace

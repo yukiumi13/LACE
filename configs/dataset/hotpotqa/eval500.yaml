@@ -1,0 +1,2 @@
+dataset_type: ${oc.env:HOTPOTQA_DIR}/lace_subsets
+split: eval500

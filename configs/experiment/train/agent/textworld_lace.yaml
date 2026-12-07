@@ -1,0 +1,24 @@
+# @package _global_
+defaults:
+  - /model@_global_: lattice_1.7b
+task: grpo
+model:
+  model_path: Qwen/Qwen3-1.7B
+  num_blocks: 4
+dataset:
+  dataset_type: LACE2/LACE-TextWorldCook
+train:
+  environment: tale
+  response_schema: qwen3
+  rewards:
+    tale_score: {weight: 1.0, w_score: 1.0, w_efficiency: 0.2, w_walkthrough: 0.3}
+  trainer:
+    num_train_epochs: 3
+    learning_rate: 5.0e-7
+    save_steps: 12
+    shuffle_dataset: false
+    max_completion_length: 2048
+    max_tool_calling_iterations: 10
+    generation_kwargs: {max_new_tokens: 256, temperature: 0.8}
+env:
+  tag: textworld_lace/${timestamp:}

@@ -1,0 +1,29 @@
+# @package _global_
+defaults:
+  - /model@_global_: lattice_llama3_8b
+  - /dataset: math/rl
+  - override /prompts@dataset.params: math/rl
+task: grpo
+model:
+  model_path: ???
+  num_blocks: 4
+train:
+  rewards:
+    correctness:
+    - {reduction: first_best, weight: 1.0}
+    - {reduction: mean, weight: 2.0}
+    format:
+    - {mode: single_best, weight: 0.3}
+    - {mode: verdict, weight: 0.2}
+    diversity: {weight: 0.1}
+  trainer:
+    max_steps: 1000
+    learning_rate: 1.0e-6
+    mask_truncated_completions: true
+    decode_aligned_attention: true
+    rollout_backend: sglang
+    generation_kwargs:
+      max_new_tokens: 4096
+      stop_strings: ['[[best]]', '[[success]]', '[[fail]]']
+env:
+  tag: lace_llama8b_grpo/${timestamp:}

@@ -1,0 +1,4 @@
+dataset_type: LACE2/LACE-Math-Eval
+params:
+  config_name: minerva
+split: test

@@ -1,0 +1,24 @@
+# @package _global_
+defaults:
+  - base
+  - /prompts@_prompt: hotpotqa/parallel
+  - /eval/force_answer@evaluation.config.answer_force: final_boxed
+
+evaluation:
+  pipeline_type: hotpotqa_agent
+  config:
+    grader: hotpotqa_em
+    system_prompt: ${_prompt.system_prompt}
+    users_template: ${_prompt.users_template}
+    index_dir: ${oc.env:HOTPOTQA_DIR}/bm25s_title_text_stem
+    max_searches: 4
+    seed: 0
+    generate:
+      max_new_tokens: 1024
+
+dataset:
+  batch_size: 8
+
+env:
+  tag: "${env.experiment}/${env.variant}/hotpotqa-${dataset.split}/${evaluation.config.num_threads}t-${hostname:}-${timestamp:}"
+  output_dir: "${oc.env:LACE_EXP_ROOT,outputs}/eval/${env.experiment}/${env.variant}/hotpotqa-${dataset.split}/${evaluation.config.num_threads}t-${hostname:}-${timestamp:}"

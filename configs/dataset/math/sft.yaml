@@ -1,0 +1,13 @@
+# @package _global_
+defaults:
+  - /prompts@dataset.params: ???
+
+dataset:
+  dataset_type: "math_sft"
+  params:
+    data_path: LACE2/LACE-Llama-3.1-8B-Math
+    config_name: sft
+    num_blocks: ${model.num_blocks}
+    swap_prob: 0.1
+    max_length: 4096
+    special_tag: exploration

@@ -1,0 +1,13 @@
+model:
+  block_length: 1
+  num_parallel_layers: null
+  parallel_layer_indices: [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]
+  architectures: ["ParallelLlamaSDPAForCausalLM"]
+  model_type: "parallel-llama-sdpa"
+  parallel_input_hidden_size: 256
+  num_parallel_key_value_heads: 4
+  num_parallel_query_heads: 4
+  use_qk_norm: false
+
+load:
+  chat_template_path: ${project_root:}/patches/tokenizers/Llama-3.1-8B-Instruct/chat_template.jinja

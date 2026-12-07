@@ -1,0 +1,15 @@
+# @package _global_
+defaults:
+- /eval: parallel_math
+- /eval/force_answer: final_boxed
+- /model@evaluation.config: lattice_llama3_8b
+- /dataset/math_eval@dataset: math_level5
+- override /prompts@_prompt: math/rl
+evaluation:
+  config:
+    model_path: ???
+    backend: sglang
+    generate:
+      max_new_tokens: 4096
+env:
+  experiment: lace_llama8b_${dataset.params.config_name}

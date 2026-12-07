@@ -1,0 +1,24 @@
+# @package _global_
+defaults:
+  - /model@_global_: lattice_1.7b
+task: grpo
+model:
+  model_path: Qwen/Qwen3-1.7B
+  num_blocks: 4
+dataset:
+  dataset_type: ${oc.env:WEBSHOP_DIR}/lace_train
+train:
+  environment: webshop
+  webshop_store_dir: ${oc.env:WEBSHOP_DIR}/lace
+  response_schema: qwen3
+  rewards:
+    webshop_score: {weight: 1.0}
+  trainer:
+    max_steps: 150
+    learning_rate: 5.0e-7
+    save_steps: 25
+    max_completion_length: 8192
+    max_tool_calling_iterations: 10
+    generation_kwargs: {max_new_tokens: 1024}
+env:
+  tag: webshop_lace/${timestamp:}

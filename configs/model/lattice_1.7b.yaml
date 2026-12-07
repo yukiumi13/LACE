@@ -1,0 +1,12 @@
+model:
+  block_length: 1
+  num_parallel_layers: null
+  parallel_layer_indices: [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]
+  architectures: ["ParallelQwen3SDPAForCasualLM"]
+  model_type: "parallel-qwen3-sdpa"
+  parallel_input_hidden_size: 128
+  num_parallel_key_value_heads: 4
+  num_parallel_query_heads: 4
+
+load:
+  chat_template_path: ${project_root:}/patches/tokenizers/Qwen3-1.7B/chat_template.jinja

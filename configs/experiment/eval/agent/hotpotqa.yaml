@@ -1,0 +1,15 @@
+# @package _global_
+defaults:
+- /eval: hotpotqa
+- /model@evaluation.config: lattice_1.7b
+- /dataset/hotpotqa@dataset: eval500
+- override /prompts@_prompt: hotpotqa/parallel
+
+evaluation:
+  config:
+    model_path: ???
+    calls_per_round: all
+
+env:
+  experiment: hotpotqa
+  variant: lace

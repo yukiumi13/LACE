@@ -1,0 +1,17 @@
+# @package _global_
+evaluation:
+  pipeline_type: math
+  config:
+    num_threads: 4
+    model:
+      num_blocks: ${evaluation.config.num_threads}
+
+dataset:
+  batch_size: 8
+
+env:
+  experiment: default
+  variant: default
+  output_dir: "${oc.env:LACE_EXP_ROOT,outputs}/eval/${env.experiment}/${env.variant}/${dataset.dataset_type}/${evaluation.config.num_threads}t-${hostname:}-${timestamp:}"
+  wandb_project: "lace-eval"
+  tag: "${env.experiment}/${env.variant}/${dataset.dataset_type}/${evaluation.config.num_threads}t-${hostname:}-${timestamp:}"

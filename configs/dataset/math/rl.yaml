@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+  - /prompts@dataset.params: ???
+
+dataset:
+  dataset_type: "math_rl"
+  params:
+    data_path: LACE2/LACE-Llama-3.1-8B-Math
+    config_name: rl
+    num_blocks: ${model.num_blocks}

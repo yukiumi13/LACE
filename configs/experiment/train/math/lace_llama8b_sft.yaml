@@ -1,0 +1,17 @@
+# @package _global_
+defaults:
+  - /model@_global_: lattice_llama3_8b
+  - /dataset: math/sft
+  - override /prompts@dataset.params: math/sft
+task: sft
+model:
+  model_path: ???
+  num_blocks: 4
+train:
+  trainer:
+    num_train_epochs: 3.0
+    learning_rate: 1.0e-5
+    warmup_ratio: 0.03
+    max_length: 4096
+env:
+  tag: lace_llama8b_sft/${timestamp:}

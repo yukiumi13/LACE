@@ -1,0 +1,20 @@
+# @package _global_
+defaults:
+  - /model@evaluation.config: lattice_1.7b
+dataset:
+  dataset_type: LACE2/LACE-TextWorldCook
+  split: test
+evaluation:
+  pipeline_type: tale_agent
+  config:
+    model_path: ???
+    num_threads: 4
+    model:
+      num_blocks: ${evaluation.config.num_threads}
+    generate:
+      max_new_tokens: 256
+      temperature: 0.8
+env:
+  output_dir: ${oc.env:LACE_EXP_ROOT,outputs}/eval/textworld/${timestamp:}
+  wandb_project: null
+  tag: eval-textworld

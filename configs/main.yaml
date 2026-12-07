@@ -1,0 +1,10 @@
+task: null
+env:
+  output_dir: ${oc.env:LACE_EXP_ROOT,outputs}/${env.tag}
+  wandb_project: lace
+  tag: null
+hydra:
+  run:
+    dir: ${env.output_dir}
+
+  verbose: false

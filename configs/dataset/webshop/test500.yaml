@@ -1,0 +1,2 @@
+dataset_type: ${oc.env:WEBSHOP_DIR}/lace_eval
+split: test500

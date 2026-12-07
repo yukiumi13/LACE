@@ -1,0 +1,20 @@
+# @package _global_
+defaults:
+  - /model@_global_: lattice_llama3_8b
+  - /dataset: math/sft
+  - override /prompts@dataset.params: math/sft
+task: sft
+model:
+  model_path: meta-llama/Llama-3.1-8B-Instruct
+  num_blocks: 4
+train:
+  grad_patterns_by_type:
+    block_attention: [pq_proj, pk_proj, pv_proj, po_proj, pgate, pdown_proj, hdown_proj, pq_norm, pk_norm]
+  grad_global_params: []
+  trainer:
+    num_train_epochs: 10.0
+    learning_rate: 1.0e-5
+    lr_scheduler_type: constant
+    max_length: 4096
+env:
+  tag: lace_llama8b_cpt/${timestamp:}

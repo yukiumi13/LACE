@@ -1,0 +1,45 @@
+LACE: Lattice Attention for Cross-thread Exploration
+Copyright 2026 The LACE Authors.
+
+This product includes software developed by The LACE Authors.
+
+The source code in this repository is licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+The accompanying paper and the released datasets are licensed under Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International
+(CC-BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Paper: https://arxiv.org/abs/2604.15529
+
+## Third-Party Components
+
+This codebase builds on the following open-source projects:
+
+- Qwen3 (Qwen Team, https://github.com/QwenLM/Qwen3) and Llama 3.1 (Meta) — base
+  model families. lace/model/lattice.py adapts the Hugging Face Transformers Qwen3
+  modeling code (Apache-2.0); patches/tokenizers/*/chat_template.jinja adapt the
+  upstream chat templates. Use of the Llama 3.1 weights is governed by the Llama 3.1
+  Community License.
+
+- TRL (Hugging Face, https://github.com/huggingface/trl) — Apache-2.0.
+  lace/train/grpo_trainer.py and lace/train/sft_trainer.py subclass TRL 1.9
+  GRPOTrainer / SFTTrainer and adapt some of their methods.
+
+- Transformers (Hugging Face) — Apache-2.0.
+
+- SGLang (https://github.com/sgl-project/sglang) — Apache-2.0. lace/model/sglang
+  plugs the lattice layers into SGLang's Qwen3 / Llama models for rollout and eval.
+
+- DART-Math (Tong et al., 2024) — MIT. third_party/dart_math vendors its answer
+  grader (see third_party/dart_math/README.md).
+
+- TALE-Suite / TextWorld (Côté et al., 2018) — third_party/tale_suite vendors the
+  environment wrappers; upstream licenses apply.
+
+- WebShop (Yao et al., 2022) and HotPotQA (Yang et al., 2018) — upstream licenses
+  apply to the data; dataset_scripts/ builds our splits from them.
+
+- DAPO-Math (Yu et al., 2025, arXiv 2503.14476) and DART-Math — original licenses
+  apply to the underlying problems. Our curated derivatives are released under
+  CC-BY-NC-SA 4.0 via the Hugging Face Hub.

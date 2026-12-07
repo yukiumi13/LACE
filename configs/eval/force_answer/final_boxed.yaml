@@ -1,0 +1,3 @@
+# @package evaluation.config.force_answer
+text: "\n\n**Final answers:** \\boxed{"
+max_tokens: 256

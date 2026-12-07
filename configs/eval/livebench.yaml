@@ -1,0 +1,12 @@
+# @package _global_
+defaults:
+  - base
+  - /prompts@_prompt: ???
+
+evaluation:
+  pipeline_type: livebench
+  config:
+    system_prompt: ${_prompt.system_prompt}
+    users_template: ${_prompt.users_template}
+    generate:
+      max_new_tokens: 2048
